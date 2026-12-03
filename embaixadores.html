@@ -106,11 +106,11 @@ const MODO_TESTE = (function () {
 const CHAVE_ESCOLHAS = 'embx_ago_escolhas_v1';
 const CHAVE_REGISTRO = 'embx_ago_registro_v1';
 
-// Mês da campanha. Prorrogação de novembro/2026 (pedido de 27/11): de 01 a 02/12 ainda conta
+// Mês da campanha. Prorrogação de novembro/2026 (pedido de 03/12): de 01 a 07/12 ainda conta
 // como novembro — mesma regra do embMesCampanha() do app dos PGs. (A de outubro já venceu.)
 function mesAtual() {
   const d = new Date();
-  if (d >= new Date(2026, 11, 1) && d < new Date(2026, 11, 3)) return '2026-11';
+  if (d >= new Date(2026, 11, 1) && d < new Date(2026, 11, 8)) return '2026-11';
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 }
 const MESES_PT = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -129,9 +129,9 @@ function mesLabel(mk) {
 // de 01/11/2026 00:00 (relógio do aparelho) a página mostra só o aviso de encerrado.
 // PRORROGADO (pedido do Capelão, 30/10): vale até 04/11/2026 inclusive; fecha em 05/11 00:00.
 // 2026-11-27: REABERTO para novembro com o vídeo do YouTube "OQQHÁ? - Infelicidade"; vale até
-// 02/12/2026 inclusive e fecha em 03/12/2026 00:00. O iframe usa o endereço "embed"; o botão
+// 07/12/2026 inclusive e fecha em 08/12/2026 00:00. O iframe usa o endereço "embed"; o botão
 // de tela cheia abre o vídeo no YouTube.
-const ENCERRADO = new Date() >= new Date(2026, 11, 3);
+const ENCERRADO = new Date() >= new Date(2026, 11, 8);
 const MES_ENCERRADO = 'novembro';
 const GENIALLY_URL = 'https://www.youtube.com/embed/SG1YadXdbdY';
 const LINK_EXTERNO = 'https://youtu.be/SG1YadXdbdY';

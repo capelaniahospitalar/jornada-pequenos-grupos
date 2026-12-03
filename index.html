@@ -6054,12 +6054,12 @@ function embMonthLabel(monthKey) {
   return MESES_PT[parseInt(m, 10) - 1] + '/' + y;
 }
 // Mês da CAMPANHA do Embaixadores (registro, botão e telas). É o mês do calendário, exceto na
-// prorrogação de novembro/2026 (pedido de 27/11): de 01 a 02/12 ainda conta como novembro.
+// prorrogação de novembro/2026 (pedido de 03/12): de 01 a 07/12 ainda conta como novembro.
 // (A prorrogação de outubro, 01–04/11, já venceu e foi retirada.)
 // IMD, ranking e missões continuam no embMonthKey() do calendário.
 function embMesCampanha() {
   const d = new Date();
-  return (d >= new Date(2026, 11, 1) && d < new Date(2026, 11, 3)) ? '2026-11' : embMonthKey(d);
+  return (d >= new Date(2026, 11, 1) && d < new Date(2026, 11, 8)) ? '2026-11' : embMonthKey(d);
 }
 function getMeuEmbaixadoresParticipante() {
   const meuGrupo = (typeof loadMeuGrupo === 'function') ? loadMeuGrupo() : null;
@@ -6202,9 +6202,9 @@ let EMB_AGO_ETAPA = 0;
 // PRORROGADO (pedido do Capelão, 30/10, baixa aderência): vale até 04/11/2026 inclusive; fecha
 // em 05/11/2026 00:00. Os registros de 01 a 04/11 contam como outubro (embMesCampanha).
 // 2026-11-27: REABERTO para novembro com o vídeo do YouTube "OQQHÁ? - Infelicidade"; vale até
-// 02/12/2026 inclusive e fecha em 03/12/2026 00:00. Os registros de 01 e 02/12 contam como
+// 07/12/2026 inclusive e fecha em 08/12/2026 00:00. Os registros de 01 a 07/12 contam como
 // novembro (embMesCampanha).
-const EMB_DIGITAL_ENCERRADO = new Date() >= new Date(2026, 11, 3);
+const EMB_DIGITAL_ENCERRADO = new Date() >= new Date(2026, 11, 8);
 const EMB_DIGITAL_MES_ENCERRADO = 'novembro';
 function embDigitalEncerradoHtml() {
   return `
