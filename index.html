@@ -4735,7 +4735,13 @@ function renderMutiraoPainel(grupoNum, nome, msg, confirmarId) {
   const estiloCampo = 'width:100%;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:.75rem;font-size:16px;color:var(--text);font-family:var(--ff-body);box-sizing:border-box;margin-bottom:.6rem';
   const estiloRotulo = 'display:block;font-size:14px;color:var(--text3);margin-bottom:4px';
 
-  const blocoB = podeExterno ? `
+  // Encerrado (19/12/2026 00:00): o formulário de externos dá lugar ao aviso; o "corrigir" da
+  // lista acima continua (decisão do usuário, 18/12/2026).
+  const blocoB = mutiraoEncerrado() ? `
+    <div class="panel-section">
+      <div class="panel-title">Mutirão encerrado</div>
+      <div style="font-size:14.5px;color:var(--text2);font-family:var(--ff-body)">${MUTIRAO_AVISO_ENCERRADO}</div>
+    </div>` : podeExterno ? `
     <div class="panel-section">
       <div class="panel-title">Registrar participação externa</div>
       <label style="${estiloRotulo}">Nome do colaborador externo</label>
@@ -4820,6 +4826,7 @@ function registrarExternoMutiraoUI(grupoNum, nome) {
   }
 
   if (!r.ok) {
+    if (r.motivo === 'encerrado') { renderMutiraoPainel(grupoNum, nome, null); return; }
     if (aviso) aviso.textContent = (r.motivo === 'sem_autoridade')
       ? 'Só o Coordenador deste Pequeno Grupo pode registrar entregas externas.'
       : 'Não foi possível registrar (' + (r.detalhe || r.motivo) + ').';
@@ -4854,6 +4861,11 @@ function corrigirExternoMutiraoUI(grupoNum, nome, entregaId) {
     return;
   }
 
+  if (mutiraoEncerrado()) {
+    renderMutiraoPainel(grupoNum, nome, '✏️ Entrega cancelada. Como o Mutirão já foi encerrado, não é possível lançar um novo valor.');
+    mutiraoSincronizarEDepois(grupoNum, () => renderMutiraoPainel(grupoNum, nome));
+    return;
+  }
   renderMutiraoPainel(grupoNum, nome, '✏️ Entrega cancelada. Lance abaixo os dados corretos.');
   if (antes) {
     const elNome = document.getElementById('mut-ext-nome');
@@ -14448,9 +14460,18 @@ function renderMutirao(msg, confirmarId) {
       <button class="mut-conf-btn mut-conf-nao" onclick="corrigirEntregaMutiraoUI('${faixa.confirmarId}')">Preciso corrigir</button>
     </div>` : '';
 
+  // Encerrado (19/12/2026 00:00): o quadro "Minha entrega" (kg e PIX) dá lugar ao aviso.
+  // Totais e histórico continuam, e o "corrigir" do histórico também (decisão do usuário).
+  const encerrado = mutiraoEncerrado();
+
   body.innerHTML = `
     ${faixa ? `<div style="background:var(--orange-light);border:0.5px solid var(--orange);border-radius:var(--radius-sm);padding:.7rem .85rem;margin-bottom:.85rem;font-size:15px;color:var(--text2);font-family:var(--ff-body)">${faixa.msg}${faixaAcoes}</div>` : ''}
 
+    ${encerrado ? `
+    <div class="content-card">
+      <div class="mut-sec-tit">Mutirão encerrado</div>
+      <p style="font-size:17px;line-height:1.5;color:var(--text);font-family:var(--ff-body);margin:0">${MUTIRAO_AVISO_ENCERRADO}</p>
+    </div>` : `
     <div class="content-card">
       <div class="mut-sec-tit">Minha entrega</div>
       <p style="font-size:17px;line-height:1.5;color:var(--text);font-family:var(--ff-body);margin-bottom:.8rem">
@@ -14488,7 +14509,7 @@ function renderMutirao(msg, confirmarId) {
         <button id="mut-pix-btn" class="mut-btn" onclick="registrarPixMutiraoUI()">Confirmar PIX</button>
         <div style="font-size:13px;color:var(--text3);font-family:var(--ff-body);margin-top:.8rem">Caso você consiga uma doação de um amigo, copie este mesmo código PIX e envie para a pessoa via WhatsApp, e registre aqui o valor que o amigo enviou.</div>` : ''}
       </div>` : ''}
-    </div>
+    </div>`}
 
     <div class="content-card" style="margin-top:.85rem">
       <div class="mut-sec-tit">Minha participação</div>
@@ -14547,6 +14568,7 @@ function registrarEntregaMutiraoUI() {
   btn.disabled = false;
 
   if (!r.ok) {
+    if (r.motivo === 'encerrado') { renderMutirao(null); return; }   // virou meia-noite com a tela aberta
     if (aviso) aviso.textContent = (r.motivo === 'sem_grupo')
       ? 'Não foi possível identificar o seu Pequeno Grupo.'
       : 'Não foi possível registrar (' + (r.detalhe || r.motivo) + ').';
@@ -14581,6 +14603,11 @@ function corrigirEntregaMutiraoUI(entregaId) {
     return;
   }
 
+  if (mutiraoEncerrado()) {
+    renderMutirao('✏️ Entrega cancelada. Como o Mutirão já foi encerrado, não é possível lançar um novo valor.');
+    mutiraoSincronizarEDepois(mutiraoMeuPgNum(), () => renderMutirao());
+    return;
+  }
   renderMutirao('✏️ Entrega cancelada. Digite abaixo o valor correto.');
   const inp = document.getElementById('mut-kg');
   if (inp && kgAntes !== null) { inp.value = mutiraoFmt(kgAntes); inp.focus(); inp.select(); }
@@ -14661,6 +14688,7 @@ function registrarPixMutiraoUI() {
   btn.disabled = false;
 
   if (!r.ok) {
+    if (r.motivo === 'encerrado') { mutiraoPixAberto = false; renderMutirao(null); return; }
     if (aviso) aviso.textContent = (r.motivo === 'sem_grupo')
       ? 'Não foi possível identificar o seu Pequeno Grupo.'
       : 'Não foi possível registrar (' + (r.detalhe || r.motivo) + ').';
@@ -14681,6 +14709,11 @@ function corrigirPixMutiraoUI(entregaId) {
     renderMutirao(r.motivo === 'sem_autoridade'
       ? '⚠️ Só quem registrou este PIX, ou o Coordenador do Pequeno Grupo, pode corrigi-lo.'
       : '⚠️ Não foi possível corrigir (' + r.motivo + ').');
+    return;
+  }
+  if (mutiraoEncerrado()) {
+    renderMutirao('✏️ PIX cancelado. Como o Mutirão já foi encerrado, não é possível lançar um novo valor.');
+    mutiraoSincronizarEDepois(mutiraoMeuPgNum(), () => renderMutirao());
     return;
   }
   mutiraoPixAberto = true;
@@ -16474,6 +16507,15 @@ const MUTIRAO_ORIGEM = Object.freeze({ PARTICIPANTE: 'PARTICIPANTE_PG', EXTERNO:
 // kgMin e casas seguem provisórios (FASE 1 §7.1).
 const MUTIRAO_NATAL = Object.freeze({ edicao: '2026', kgMin: 0.1, kgMax: 200, casas: 2 });
 
+// ENCERRAMENTO (pedido do Capelão em 18/12/2026): registros valem até 18/12/2026 inclusive e
+// fecham em 19/12/2026 00:00 (relógio do aparelho, como no Embaixadores). Depois disso não entra
+// entrega nova (kg, PIX nem externo) — mas o "corrigir" CONTINUA, por decisão do usuário: quem
+// errou ainda cancela um registro já feito (só cancela; o valor certo não pode mais ser lançado).
+// É função, e não constante, para fechar também no aparelho que estiver com o app aberto à meia-noite.
+const MUTIRAO_FECHA_EM = new Date(2026, 11, 19);
+function mutiraoEncerrado() { return new Date() >= MUTIRAO_FECHA_EM; }
+const MUTIRAO_AVISO_ENCERRADO = 'O Mutirão de Natal ' + MUTIRAO_NATAL.edicao + ' foi encerrado em 18/12. Obrigado a todos que participaram! Não é mais possível registrar novas entregas.';
+
 // ── PIX do Mutirão (decidido pelo usuário em 29/09/2026) ─────────────────────
 // Doação em dinheiro: o participante copia o código PIX, transfere pelo próprio banco e informa
 // o valor. O app NÃO confere a transferência — vale o valor declarado, como os quilos.
@@ -16691,6 +16733,7 @@ function mutiraoPersistir(reg, confirmarDuplicata) {
 // NÃO recebe parâmetro de identidade: a pessoa é derivada do próprio aparelho. Por construção
 // não existe caminho para registrar pela outra pessoa nem para produzir um EXTERNO aqui.
 function registrarMinhaEntregaNatal({ quantidadeKg, data, confirmarDuplicata } = {}) {
+  if (mutiraoEncerrado()) return { ok: false, motivo: 'encerrado' };
   const mg = (typeof loadMeuGrupo === 'function') ? loadMeuGrupo() : null;
   if (!mg) return { ok: false, motivo: 'sem_grupo' };
 
@@ -16724,6 +16767,7 @@ function registrarMinhaEntregaNatal({ quantidadeKg, data, confirmarDuplicata } =
 // transforme um externo em participante do PG. `setor` é texto livre e NÃO é normalizado
 // (mesma regra já adotada para os Embaixadores externos).
 function registrarEntregaExternaNatal({ nome, setor, quantidadeKg, data, confirmarDuplicata } = {}) {
+  if (mutiraoEncerrado()) return { ok: false, motivo: 'encerrado' };
   const mg = (typeof loadMeuGrupo === 'function') ? loadMeuGrupo() : null;
   if (!mg) return { ok: false, motivo: 'sem_grupo' };
   if (!mutiraoSouCoordenadorDoPG(mg.grupoNum)) return { ok: false, motivo: 'sem_autoridade' };
@@ -16907,6 +16951,7 @@ function validarPixNatal(reg) {
 
 // Mesma regra de identidade de registrarMinhaEntregaNatal: a pessoa vem do próprio aparelho.
 function registrarMeuPixNatal({ valorReais, confirmarDuplicata } = {}) {
+  if (mutiraoEncerrado()) return { ok: false, motivo: 'encerrado' };
   const mg = (typeof loadMeuGrupo === 'function') ? loadMeuGrupo() : null;
   if (!mg) return { ok: false, motivo: 'sem_grupo' };
 
