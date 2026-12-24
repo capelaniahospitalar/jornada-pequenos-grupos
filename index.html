@@ -4604,7 +4604,7 @@ function renderTutorGrupoDetalhe(grupoNum, nome) {
     ${podeGerenciarParticipantes && PGS_MATRICULA_SEM_APP.includes(grupoNum) ? `<button onclick="iniciarMatricularSemApp(${grupoNum}, '${nome.replace(/'/g,"\\'")}')" style="width:100%;background:var(--card);border:1px solid #FF6B4A;border-radius:var(--radius-sm);padding:.8rem 1rem;font-size:16px;font-weight:700;color:#FF6B4A;cursor:pointer;font-family:var(--ff-body);margin-bottom:.5rem">➕ Matricular participante sem app</button>` : ''}
     <button onclick="iniciarEditarNomeGrupo(${grupoNum}, '${nome.replace(/'/g,"\\'")}')" style="width:100%;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:.7rem 1rem;font-size:15px;font-weight:600;color:var(--text2);cursor:pointer;font-family:var(--ff-body);margin-bottom:.5rem">✎ Editar nome do grupo</button>
     <button onclick="iniciarEditarReuniaoPainel(${grupoNum}, '${nome.replace(/'/g,"\\'")}')" style="width:100%;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:.7rem 1rem;font-size:15px;font-weight:600;color:var(--text2);cursor:pointer;font-family:var(--ff-body);margin-bottom:.5rem">🗓️ Editar dia e horário</button>
-    <button onclick="abrirMutiraoPainel(${grupoNum}, '${nome.replace(/'/g,"\\'")}')" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--orange);border:none;border-radius:var(--radius-sm);padding:.95rem 1rem;font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;line-height:1.15;color:#fff;cursor:pointer;font-family:var(--ff-body);margin-bottom:.5rem"><span style="font-size:26px">🎁</span> Mutirão de Natal</button>
+    ${MOSTRAR_BOTOES_MUTIRAO ? `<button onclick="abrirMutiraoPainel(${grupoNum}, '${nome.replace(/'/g,"\\'")}')" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--orange);border:none;border-radius:var(--radius-sm);padding:.95rem 1rem;font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;line-height:1.15;color:#fff;cursor:pointer;font-family:var(--ff-body);margin-bottom:.5rem"><span style="font-size:26px">🎁</span> Mutirão de Natal</button>` : ''}
     ${renderPainelIndicadoresPorSetor(g, grupoNum, nome)}
     <div class="panel-section">
       <div class="panel-title">Progresso semanal do grupo</div>
@@ -14353,9 +14353,14 @@ function renderGruposBtnHome() {
 // (margem, raio, cabeçalho em gradiente, conteúdo expansível por toggleSection) — só a cor
 // muda, para destacar sem destoar. Os números vêm da camada de serviços da FASE 2.
 // A tela de registro de entregas é a FASE 4.
+// 2026-12-24 (pedido do Capelão): Mutirão 2026 encerrado — os botões saíram da Home e do painel
+// do PG. Só visual: os registros continuam guardados na nuvem. Para trazer de volta: true.
+const MOSTRAR_BOTOES_MUTIRAO = false;
 function renderMutiraoBtnHome() {
   const existing = document.getElementById('mutirao-card');
   if (existing) existing.remove();
+
+  if (!MOSTRAR_BOTOES_MUTIRAO) return;
 
   const mg = (typeof loadMeuGrupo === 'function') ? loadMeuGrupo() : null;
   if (!mg) return;   // mesma regra do Progresso: só aparece para quem já está num PG
