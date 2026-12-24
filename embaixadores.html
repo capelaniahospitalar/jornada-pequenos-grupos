@@ -131,12 +131,16 @@ function mesLabel(mk) {
 // 2026-11-27: REABERTO para novembro com o vídeo do YouTube "OQQHÁ? - Infelicidade"; vale até
 // 07/12/2026 inclusive e fecha em 08/12/2026 00:00. O iframe usa o endereço "embed"; o botão
 // de tela cheia abre o vídeo no YouTube.
-const ENCERRADO = new Date() >= new Date(2026, 11, 8);
-const MES_ENCERRADO = 'novembro';
+// 2026-12-24 (pedido do Capelão): dezembro é SÓ PRESENCIAL — sem vídeo, a página serve para
+// registrar quem esteve no encontro. Vale até 31/12/2026 inclusive; fecha em 01/01/2027 00:00.
+// Quando o digital voltar: PRESENCIAL = false, com vídeo e datas novos.
+const PRESENCIAL = true;
+const ENCERRADO = new Date() >= new Date(2027, 0, 1);
+const MES_ENCERRADO = 'dezembro';
 const GENIALLY_URL = 'https://www.youtube.com/embed/SG1YadXdbdY';
 const LINK_EXTERNO = 'https://youtu.be/SG1YadXdbdY';
 const TEMA_MES = 'Infelicidade';
-const ROTULO_REGISTRAR = '✅ Assisti ao vídeo<span style="display:block;font-size:15px;font-weight:600;font-style:italic;margin-top:4px">Acreditamos em sua palavra.</span>';
+const ROTULO_REGISTRAR = '✅ ' + (PRESENCIAL ? 'Participei do encontro presencial' : 'Assisti ao vídeo') + '<span style="display:block;font-size:15px;font-weight:600;font-style:italic;margin-top:4px">Acreditamos em sua palavra.</span>';
 document.title = 'Embaixadores da Esperança — ' + (ENCERRADO ? MES_ENCERRADO + '/2026' : mesLabel(mesAtual()));
 function sanitize(s) {
   return String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;' }[c]));
@@ -702,7 +706,7 @@ function encerradoHtml() {
   return `
     <div style="background:linear-gradient(160deg,var(--navy),var(--navy2));padding:2rem 1.25rem 1.75rem;text-align:center">
       <div style="font-size:44px;line-height:1;margin-bottom:.6rem">🌟</div>
-      <div style="font-family:var(--ff-serif);font-size:28px;font-weight:500;color:#fff;line-height:1.25">Embaixadores Digital de ${MES_ENCERRADO} — encerrado</div>
+      <div style="font-family:var(--ff-serif);font-size:28px;font-weight:500;color:#fff;line-height:1.25">Embaixadores ${PRESENCIAL ? '' : 'Digital '}de ${MES_ENCERRADO} — encerrado</div>
     </div>
     <div style="padding:1.25rem 1rem;display:flex;flex-direction:column;gap:1rem">
       <div class="content-card" style="border-left:3px solid var(--teal)">
@@ -723,9 +727,9 @@ function outubroHtml() {
     <div style="background:linear-gradient(160deg,var(--navy),var(--navy2));padding:1.6rem 1.25rem 1.4rem;text-align:center">
       <div style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--gold-mid);border:1px solid rgba(212,160,23,.45);border-radius:99px;padding:3px 12px;margin-bottom:.7rem">${selo}</div>
       <div style="font-family:var(--ff-serif);font-size:28px;font-weight:500;color:#fff;line-height:1.25">Embaixadores da Esperança</div>
-      <div style="font-family:var(--ff-serif);font-style:italic;font-size:20px;color:var(--gold-mid);margin-top:.55rem">${TEMA_MES}</div>
+      <div style="font-family:var(--ff-serif);font-style:italic;font-size:20px;color:var(--gold-mid);margin-top:.55rem">${PRESENCIAL ? 'Encontro presencial' : TEMA_MES}</div>
     </div>`;
-  const genially = `
+  const genially = PRESENCIAL ? '' : `
       <div style="position:relative;width:100%;padding-bottom:56.25%;border-radius:var(--radius-sm);overflow:hidden;background:#000">
         <iframe src="${GENIALLY_URL}" title="${TEMA_MES}" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
       </div>
@@ -747,7 +751,7 @@ function outubroHtml() {
   return topo + `
     <div style="padding:1rem;display:flex;flex-direction:column;gap:1rem">
       ${genially}
-      <p style="margin:0;text-align:center;font-size:15px;color:var(--text2);line-height:1.5">Assista ao vídeo até o final. Depois, preencha e confirme abaixo.</p>
+      <p style="margin:0;text-align:center;font-size:15px;color:var(--text2);line-height:1.5">${PRESENCIAL ? 'Preencha e confirme somente depois de participar do encontro presencial.' : 'Assista ao vídeo até o final. Depois, preencha e confirme abaixo.'}</p>
       <div class="content-card">
         <div style="margin-bottom:.9rem">
           <label class="rotulo-campo" for="campo-nome">Seu nome</label>
