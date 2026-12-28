@@ -14313,6 +14313,7 @@ function renderGrupoChipHome() {
 function initGrupos() {
   loadGrupos();
   migrateToVinculos();  // Etapa 1: migração determinística p/ Meus Vínculos + memberId (roda 1x)
+  renderShareArea();    // redesenha a barra de liderança: na abertura a Home sai antes de os grupos carregarem
   // Se app está na home, mostrar chip
   renderGrupoChipHome();
 
