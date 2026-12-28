@@ -13,7 +13,10 @@
 // COMO USAR: ao alterar as regras no Console, cole aqui o texto novo e faça um
 // commit. Se as duas versões divergirem, a do Console é a verdadeira.
 //
-// Última sincronização com o Console: 2026-09-09 (versão publicada às 09:54).
+// Última sincronização com o Console: 2026-12-27. Mudou só o bloco `embaixadoresExternos`:
+// passou a aceitar `matricula` e `modalidade` (opcionais), para a página a distância de
+// dezembro. O texto foi conferido igual ao colado no Console, e uma gravação real foi aceita.
+// O aviso abaixo descreve a versão anterior, de 2026-09-09.
 //
 // ✅ SEM DIVERGÊNCIA. O texto abaixo foi publicado no Console em 2026-09-09 às 09:54 e
 // CONFERIDO byte a byte contra o que voltou da aba Regras — os dois têm o mesmo md5
@@ -113,7 +116,7 @@ service cloud.firestore {
     }
 
     match /embaixadoresExternos/{registro} {
-      allow create: if request.resource.data.keys().hasOnly(['nome','setor','monthKey','criadoEm'])
+      allow create: if request.resource.data.keys().hasOnly(['nome','setor','monthKey','criadoEm','matricula','modalidade'])
         && request.resource.data.nome is string
         && request.resource.data.nome.size() >= 3
         && request.resource.data.nome.size() <= 120
@@ -123,7 +126,9 @@ service cloud.firestore {
         && request.resource.data.monthKey is string
         && request.resource.data.monthKey.size() <= 10
         && request.resource.data.criadoEm is string
-        && request.resource.data.criadoEm.size() <= 40;
+        && request.resource.data.criadoEm.size() <= 40
+        && (!('matricula' in request.resource.data) || (request.resource.data.matricula is string && request.resource.data.matricula.size() <= 20))
+        && (!('modalidade' in request.resource.data) || request.resource.data.modalidade == 'distancia');
       allow read, update, delete: if false;
     }
   }

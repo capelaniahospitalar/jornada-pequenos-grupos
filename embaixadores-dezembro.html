@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Embaixadores da Esperança — dezembro/2026</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Identidade visual copiada do app dos Pequenos Grupos (index.html) — mesmas variáveis,
+   mesmos componentes (.content-card, .body-text, .opt-btn, .start-btn, .phase-tag).
+   Só o necessário para esta experiência foi trazido. */
+:root {
+  --navy: #0D2137;
+  --navy2: #1A3A56;
+  --blue: #1E5F8C;
+  --blue-mid: #2E7BB5;
+  --blue-light: #D6EAF8;
+  --blue-pale: #EBF5FB;
+  --gold: #B8860B;
+  --gold-mid: #D4A017;
+  --teal: #0E7B6C;
+  --teal-light: #D5EDE9;
+  --purple: #5C3D8F;
+  --coral: #C0392B;
+  --coral-light: #FDECEA;
+  --text: #0D0D1A;
+  --text2: #20293A;
+  --text3: #4A5868;
+  --border: rgba(0,0,0,0.09);
+  --bg: #F7F5F0;
+  --card: #FFFFFF;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --ff-body: 'Source Sans 3', sans-serif;
+  --ff-serif: 'Lora', serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:var(--ff-body);background:var(--bg);color:var(--text);min-height:100vh}
+#app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:24px}
+
+.phase-dots{display:flex;gap:5px;align-items:center;justify-content:center;padding:.9rem 0 .2rem}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:all .25s}
+.pdot.done{background:var(--teal)}
+.pdot.active{background:var(--blue-mid);width:22px;border-radius:3px}
+
+@keyframes embAgoIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.emb-ago-in{animation:embAgoIn .5s ease both}
+.emb-ago-btn:disabled{background:var(--border);color:var(--text3);cursor:default}
+@media (prefers-reduced-motion:reduce){.emb-ago-in{animation:none}}
+
+.phase-tag{font-size:14px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:.4rem;font-family:var(--ff-body)}
+.tag-question{color:var(--purple)}.tag-content{color:var(--blue)}.tag-apply{color:var(--gold)}
+.tag-insight{color:var(--coral)}.tag-decision{color:var(--navy2)}.tag-close{color:var(--teal)}
+.content-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:1.15rem 1rem}
+.body-text{font-size:21px;line-height:1.7;color:var(--text);font-family:var(--ff-body)}
+.body-text strong{font-weight:600;color:var(--navy)}
+.opt-btn{width:100%;background:var(--bg);border:0.5px solid rgba(0,0,0,0.13);border-radius:var(--radius-sm);padding:.75rem .9rem;text-align:left;font-size:20px;color:var(--text);cursor:pointer;transition:all .15s;line-height:1.45;font-family:var(--ff-body)}
+.opt-btn:hover:not(:disabled){background:var(--blue-pale);border-color:var(--blue-light);color:var(--navy)}
+.opt-btn.chosen{background:var(--teal-light);border-color:var(--teal);color:#04342C}
+.start-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--blue);color:#fff;border:none;border-radius:var(--radius-sm);padding:.75rem;font-size:20px;font-weight:500;cursor:pointer;font-family:var(--ff-body);transition:background .15s;letter-spacing:.2px}
+.start-btn:hover:not(:disabled){background:var(--navy2)}
+
+.campo{width:100%;background:var(--card);border:0.5px solid rgba(0,0,0,0.16);border-radius:var(--radius-sm);padding:.7rem .8rem;font-size:19px;color:var(--text);font-family:var(--ff-body)}
+.campo:focus{outline:none;border-color:var(--blue-mid)}
+.rotulo-campo{display:block;font-size:15px;font-weight:600;color:var(--text3);margin-bottom:.35rem;font-family:var(--ff-body)}
+.faixa-teste{background:#4A1B0C;color:#F5C4B3;font-size:13px;text-align:center;padding:6px 10px;font-family:var(--ff-body)}
+.aviso-erro{background:var(--coral-light);border:0.5px solid #F3B8B4;border-radius:var(--radius-sm);padding:.7rem .8rem;font-size:15px;color:#8A2B20;line-height:1.45;font-family:var(--ff-body)}
+.start-btn:disabled{background:#C9CED4;color:#3F4A57;cursor:default}
+#video-caixa{position:relative;width:100%;max-width:min(100%,calc(62vh * 9 / 16));margin:0 auto;aspect-ratio:9/16;border-radius:var(--radius-sm);overflow:hidden;background:#000}
+#video-caixa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.barra{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.barra div{height:100%;width:0;background:var(--teal);transition:width .4s}
+.link-btn{width:100%;background:transparent;border:none;color:var(--text3);font-size:15px;padding:.6rem;cursor:pointer;font-family:var(--ff-body);text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="app"><div id="tela"></div></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// EMBAIXADORES DA ESPERANÇA · DEZEMBRO/2026 · PARTICIPAÇÃO A DISTÂNCIA
+//
+// Dezembro é híbrido: o encontro presencial usa folha de presença em papel; esta página é
+// só para quem participa a distância, com ou sem Pequeno Grupo.
+// Caminho: boas-vindas → matrícula, nome e setor → vídeo → "Assisti ao vídeo inteiro".
+//
+// GRAVAÇÃO: um documento novo por pessoa na coleção "embaixadoresExternos" (POST). Não lê
+// nada e NÃO toca no documento jdpg/grupos. Os campos `matricula` e `modalidade` precisam
+// estar liberados nas regras do Firebase; sem isso a gravação volta 403.
+//
+// Chaves do navegador: prefixo "embx_" (nunca "jdpg_*"). A matrícula fica só em
+// sessionStorage (some ao fechar a aba), porque há computadores usados por várias pessoas.
+// ══════════════════════════════════════════════════════════════════════════════
+const VIDEO_ID = 'WFmwqzlmO9Q';  // código do vídeo no YouTube; vazio = página em preparação
+const MES = '2026-12';
+const FIM = new Date(2027, 0, 1);  // vale até 31/12/2026 inclusive
+const FRACAO_MINIMA = 0.9;         // parte do vídeo que precisa ter sido exibida
+
+const FB = {
+  projectId: 'jornada-pequenos-grupos',
+  apiKey: 'AIzaSyDPuoP221leqvON_d-K3auyANOoH7eal9U',
+  colecao: 'embaixadoresExternos'
+};
+// ?teste=1: tudo funciona igual, mas nada é enviado para a nuvem.
+const MODO_TESTE = new URLSearchParams(location.search).get('teste') === '1';
+const CHAVE_PESSOA = 'embx_dez_pessoa_v1' + (MODO_TESTE ? '_teste' : '');
+const CHAVE_VISTO = 'embx_dez_visto_v1' + (MODO_TESTE ? '_teste' : '');
+const CHAVE_REGISTRO = 'embx_dez_registro_v1' + (MODO_TESTE ? '_teste' : '');
+
+const SETORES = [
+  'Almoxarifado','Auditoria','Autorização','Capelania','CC','CC HAI','CMAB',
+  'Contabilidade','Contas a Receber','CTI Clínico','Equipe Multi','Farmácia',
+  'Faturamento','Faturamento - HAI','HAI','Higienização','Higienização HAI',
+  'Hotelaria','Imagem','Laboratório','Laboratório HAI','Manutenção',
+  'Marketing/Ouvidoria','Médicos','Nutrição','OPME','Recepção','RH - DP - Jurídico',
+  'Segurança','Serviço Social','TI'
+];
+
+function sanitize(s) {
+  return String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;' }[c]));
+}
+function ler(onde, chave) { try { return JSON.parse(window[onde].getItem(chave)); } catch (_) { return null; } }
+function gravar(onde, chave, valor) { try { window[onde].setItem(chave, JSON.stringify(valor)); } catch (_) {} }
+function apagar(onde, chave) { try { window[onde].removeItem(chave); } catch (_) {} }
+const el = id => document.getElementById(id);
+
+let PESSOA = ler('sessionStorage', CHAVE_PESSOA);
+let REGISTRO = ler('localStorage', CHAVE_REGISTRO);
+let TELA = REGISTRO ? 'pronto' : PESSOA ? 'video' : 'boasvindas';
+
+function irPara(tela) { TELA = tela; render(); window.scrollTo(0, 0); }
+
+function topoHtml(sub) {
+  return `
+    <div style="background:linear-gradient(160deg,var(--navy),var(--navy2));padding:1.6rem 1.25rem 1.4rem;text-align:center">
+      <div style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--gold-mid);border:1px solid rgba(212,160,23,.45);border-radius:99px;padding:3px 12px;margin-bottom:.7rem">DEZEMBRO</div>
+      <h1 style="font-family:var(--ff-serif);font-size:28px;font-weight:500;color:#fff;line-height:1.25">Embaixadores da Esperança</h1>
+      <div style="font-family:var(--ff-serif);font-style:italic;font-size:19px;color:var(--gold-mid);margin-top:.5rem">${sub}</div>
+    </div>`;
+}
+const corpoHtml = c => `<div style="padding:1.1rem 1rem;display:flex;flex-direction:column;gap:1rem">${c}</div>`;
+
+function avisoHtml(titulo, texto) {
+  return topoHtml('Participação a distância') + corpoHtml(`
+    <div class="content-card" style="border-left:3px solid var(--teal)">
+      <p class="body-text" style="margin:0 0 .6rem"><strong>${titulo}</strong></p>
+      <p class="body-text">${texto}</p>
+    </div>`);
+}
+
+function boasVindasHtml() {
+  return topoHtml('Participação a distância') + corpoHtml(`
+    <div class="content-card">
+      <p class="body-text" style="margin:0 0 .8rem"><strong>Seja bem-vindo(a)!</strong></p>
+      <p class="body-text" style="margin:0 0 .8rem">Que bom ter você conosco nos Embaixadores da Esperança de dezembro.</p>
+      <p class="body-text" style="margin:0">Se você não pôde estar no encontro presencial, participe por aqui, no melhor horário para você.</p>
+    </div>
+    <div class="content-card" style="border-left:3px solid var(--teal)">
+      <p class="body-text" style="margin:0 0 .4rem;font-size:19px"><strong>1.</strong> Informe matrícula, nome e setor.</p>
+      <p class="body-text" style="margin:0 0 .4rem;font-size:19px"><strong>2.</strong> Assista ao vídeo, de 4 minutos.</p>
+      <p class="body-text" style="margin:0;font-size:19px"><strong>3.</strong> Confirme que assistiu.</p>
+    </div>
+    <button class="start-btn" style="font-weight:700" onclick="irPara('dados')">Começar</button>
+    <p style="text-align:center;font-size:15px;color:var(--text3);line-height:1.5">Já esteve no encontro presencial e assinou a folha de presença? Então a sua participação já está garantida.</p>`);
+}
+
+function dadosHtml() {
+  const p = PESSOA || {};
+  const outro = p.setor && !SETORES.includes(p.setor);
+  const opcoes = SETORES.map(s => `<option value="${sanitize(s)}"${s === p.setor ? ' selected' : ''}>${sanitize(s)}</option>`).join('');
+  return topoHtml('Sua identificação') + corpoHtml(`
+    <form onsubmit="confirmarDados(event)" novalidate style="display:flex;flex-direction:column;gap:1rem">
+      <div class="content-card">
+        <div style="margin-bottom:.9rem">
+          <label class="rotulo-campo" for="campo-matricula">Matrícula</label>
+          <input id="campo-matricula" class="campo" type="text" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="Número do seu crachá" value="${sanitize(p.matricula)}">
+        </div>
+        <div style="margin-bottom:.9rem">
+          <label class="rotulo-campo" for="campo-nome">Nome completo</label>
+          <input id="campo-nome" class="campo" type="text" maxlength="100" autocomplete="name" placeholder="Nome e sobrenome" value="${sanitize(p.nome)}">
+        </div>
+        <div>
+          <label class="rotulo-campo" for="campo-setor">Setor onde você trabalha</label>
+          <select id="campo-setor" class="campo" onchange="trocarSetor()">
+            <option value="">Selecione o seu setor…</option>
+            ${opcoes}
+            <option value="__outro__"${outro ? ' selected' : ''}>Outro setor…</option>
+          </select>
+          <input id="campo-setor-outro" class="campo" type="text" maxlength="70" aria-label="Nome do seu setor" placeholder="Escreva o nome do seu setor" value="${outro ? sanitize(p.setor) : ''}" style="display:${outro ? 'block' : 'none'};margin-top:.5rem">
+        </div>
+      </div>
+      <div id="erro" role="alert"></div>
+      <button class="start-btn" style="font-weight:700" type="submit">Continuar para o vídeo</button>
+      <p style="text-align:center;font-size:14px;color:var(--text3);line-height:1.5">Estes dados servem para registrar a sua participação.</p>
+    </form>`);
+}
+function trocarSetor() {
+  const outro = el('campo-setor').value === '__outro__';
+  el('campo-setor-outro').style.display = outro ? 'block' : 'none';
+  if (outro) el('campo-setor-outro').focus();
+}
+function mostrarErro(texto, detalhe) {
+  el('erro').innerHTML = texto ? `<div class="aviso-erro"><strong>${sanitize(texto)}</strong>${detalhe ? `<div style="margin-top:.35rem;font-size:13px">Detalhe técnico: ${sanitize(detalhe)}</div>` : ''}</div>` : '';
+}
+function confirmarDados(ev) {
+  ev.preventDefault();
+  const limpo = id => el(id).value.trim().replace(/\s+/g, ' ');
+  const matricula = limpo('campo-matricula').replace(/\s/g, ''), nome = limpo('campo-nome');
+  const setor = el('campo-setor').value === '__outro__' ? limpo('campo-setor-outro') : el('campo-setor').value;
+  const falha = (id, t) => { mostrarErro(t); el(id).focus(); };
+  if (!/^[0-9A-Za-z.\/-]*\d[0-9A-Za-z.\/-]*$/.test(matricula)) return falha('campo-matricula', 'Informe o número da sua matrícula.');
+  if (!/\S{2,} .*\S/.test(nome)) return falha('campo-nome', 'Escreva o seu nome completo, com sobrenome.');
+  if (setor.length < 2) return falha(el('campo-setor').value ? 'campo-setor-outro' : 'campo-setor', 'Selecione (ou escreva) o setor onde você trabalha.');
+  if (!PESSOA || PESSOA.matricula !== matricula) apagar('sessionStorage', CHAVE_VISTO);
+  PESSOA = { matricula, nome, setor };
+  gravar('sessionStorage', CHAVE_PESSOA, PESSOA);
+  irPara('video');
+}
+
+// ── VÍDEO ─────────────────────────────────────────────────────────────────────
+// Anota quais segundos foram realmente exibidos. O botão acende quando o vídeo chegou ao fim
+// E pelo menos 90% dele passou na tela: arrastar a barra até o final não basta. O progresso
+// sobrevive a um recarregamento da página na mesma aba.
+let PLAYER = null, ESPERA = null, RELOGIO = null, VISTO = { seg: {}, fim: false, dur: 0 }, ANTERIOR = null;
+
+function videoHtml() {
+  return topoHtml('Vivemos para quê?') + corpoHtml(`
+    <p style="text-align:center;font-size:17px;color:var(--text2);line-height:1.5">Olá, <strong>${sanitize(PESSOA.nome.split(' ')[0])}</strong>! Assista ao vídeo até o final. O botão de confirmação acende quando ele terminar.</p>
+    <div id="video-caixa"><div id="video"></div></div>
+    <div>
+      <div class="barra"><div id="progresso"></div></div>
+      <p id="situacao" role="status" style="text-align:center;font-size:15px;color:var(--text2);line-height:1.5;margin-top:.5rem"></p>
+    </div>
+    <div id="erro" role="alert"></div>
+    <button id="btn-registrar" class="start-btn" style="font-weight:700" disabled onclick="registrar()">Assisti ao vídeo inteiro</button>
+    <button class="link-btn" onclick="irPara('dados')">Corrigir meus dados</button>
+    <p style="text-align:center;font-size:12px;color:var(--text3);line-height:1.5">Música: "Eternal Hope", Kevin MacLeod (incompetech.com), licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a></p>`);
+}
+function iniciarVideo() {
+  VISTO = ler('sessionStorage', CHAVE_VISTO) || { seg: {}, fim: false, dur: 0 };
+  ANTERIOR = null;
+  if (VIDEO_ID) {
+    const semVideo = () => mostrarErro('O vídeo não abriu nesta rede ou neste aparelho. Tente pelo celular, usando a sua própria internet.');
+    ESPERA = setTimeout(semVideo, 15000);
+    const criar = () => {
+      if (!el('video')) return;
+      PLAYER = new YT.Player('video', {
+        videoId: VIDEO_ID, width: '100%', height: '100%',
+        playerVars: { playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { clearTimeout(ESPERA); mostrarErro(''); },
+          onStateChange: e => { if (e.data === 0) chegouAoFim(); },
+          // O vídeo já tem legenda própria; a automática do YouTube ficaria por cima dela.
+          onApiChange: e => { try { e.target.setOption('captions', 'track', {}); e.target.unloadModule('captions'); } catch (_) {} },
+          onError: () => { clearTimeout(ESPERA); semVideo(); }
+        }
+      });
+    };
+    if (window.YT && YT.Player) criar();
+    else {
+      window.onYouTubeIframeAPIReady = criar;
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
+  }
+  RELOGIO = setInterval(acompanhar, 500);
+  atualizarBotao();
+}
+function pararVideo() {
+  clearInterval(RELOGIO); clearTimeout(ESPERA);
+  if (PLAYER && PLAYER.destroy) { try { PLAYER.destroy(); } catch (_) {} }
+  PLAYER = null;
+}
+function acompanhar() {
+  if (!PLAYER || !PLAYER.getCurrentTime) return;
+  const agora = PLAYER.getCurrentTime() || 0;
+  VISTO.dur = PLAYER.getDuration() || VISTO.dur;
+  if (PLAYER.getPlayerState() === 1) {
+    // Avanço de até 4 s entre duas leituras é reprodução normal (ou acelerada); mais é salto.
+    if (ANTERIOR !== null && agora >= ANTERIOR && agora - ANTERIOR <= 4)
+      for (let s = Math.floor(ANTERIOR); s <= Math.floor(agora); s++) VISTO.seg[s] = 1;
+    ANTERIOR = agora;
+    gravar('sessionStorage', CHAVE_VISTO, VISTO);
+  } else ANTERIOR = null;
+  atualizarBotao();
+}
+function chegouAoFim() {
+  VISTO.fim = true;
+  gravar('sessionStorage', CHAVE_VISTO, VISTO);
+  atualizarBotao();
+}
+function fracaoVista() { return VISTO.dur ? Math.min(1, Object.keys(VISTO.seg).length / Math.floor(VISTO.dur)) : 0; }
+function liberado() { return VISTO.fim && fracaoVista() >= FRACAO_MINIMA; }
+let ENVIANDO = false;
+function atualizarBotao() {
+  const b = el('btn-registrar'); if (!b || ENVIANDO) return;
+  const f = fracaoVista(), ok = liberado();
+  el('progresso').style.width = Math.round((ok ? 1 : f) * 100) + '%';
+  b.disabled = !ok;
+  b.style.background = ok ? 'var(--teal)' : '';
+  const t = ok ? 'Vídeo concluído. Confirme a sua participação abaixo.'
+    : VISTO.fim ? `Uma parte do vídeo foi pulada (visto: ${Math.floor(f * 100)}%). Volte e assista ao trecho que faltou.`
+    : f ? `Você já assistiu a ${Math.floor(f * 100)}% do vídeo.` : 'Toque no vídeo para começar.';
+  if (el('situacao').textContent !== t) el('situacao').textContent = t;
+}
+
+// ── REGISTRO ──────────────────────────────────────────────────────────────────
+async function registrar() {
+  if (ENVIANDO || !liberado()) return;
+  ENVIANDO = true; mostrarErro('');
+  const b = el('btn-registrar'); b.disabled = true; b.textContent = 'Registrando…';
+  const agora = new Date();
+  const corpo = { fields: {
+    matricula:  { stringValue: PESSOA.matricula },
+    nome:       { stringValue: PESSOA.nome },
+    setor:      { stringValue: PESSOA.setor },
+    modalidade: { stringValue: 'distancia' },
+    monthKey:   { stringValue: MES },
+    criadoEm:   { stringValue: agora.toISOString() }
+  } };
+  try {
+    if (MODO_TESTE) console.log('[MODO TESTE] nada foi enviado:', JSON.stringify(corpo));
+    else {
+      const r = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${FB.colecao}?key=${FB.apiKey}`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+      if (!r.ok) {
+        let d = 'HTTP ' + r.status;
+        try { d = (await r.json()).error.message || d; } catch (_) {}
+        throw new Error(d);
+      }
+    }
+    // O comprovante guardado no aparelho não leva a matrícula.
+    REGISTRO = { nome: PESSOA.nome, setor: PESSOA.setor, data: agora.toLocaleDateString('pt-BR'), hora: agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
+    gravar('localStorage', CHAVE_REGISTRO, REGISTRO);
+    limparPessoa();
+    ENVIANDO = false;
+    irPara('pronto');
+  } catch (e) {
+    ENVIANDO = false;
+    b.textContent = 'Assisti ao vídeo inteiro';
+    atualizarBotao();
+    mostrarErro('Não foi possível registrar agora. Verifique a sua internet e toque no botão de novo. Não precisa rever o vídeo.', e && e.message);
+  }
+}
+function limparPessoa() { PESSOA = null; apagar('sessionStorage', CHAVE_PESSOA); apagar('sessionStorage', CHAVE_VISTO); }
+function outraPessoa() { REGISTRO = null; apagar('localStorage', CHAVE_REGISTRO); limparPessoa(); irPara('boasvindas'); }
+
+function prontoHtml() {
+  return topoHtml('Obrigado por participar!') + corpoHtml(`
+    <div style="background:var(--teal-light);border:0.5px solid var(--teal);border-radius:var(--radius);padding:1.35rem 1.15rem;text-align:center">
+      <div style="font-size:40px;line-height:1;margin-bottom:.5rem">✅</div>
+      <div style="font-size:21px;font-weight:700;color:#04342C">Participação registrada</div>
+      <div style="font-size:17px;color:#04342C;margin-top:.6rem">${sanitize(REGISTRO.nome)}<br>${sanitize(REGISTRO.setor)}</div>
+      <div style="font-size:15px;color:var(--text3);margin-top:.5rem">${sanitize(REGISTRO.data)}, às ${sanitize(REGISTRO.hora)}</div>
+    </div>
+    <div class="content-card">
+      <p class="body-text">Que a esperança alcance você e, por meio de você, quem está ao seu lado.</p>
+    </div>
+    <button class="link-btn" onclick="outraPessoa()">Registrar outra pessoa neste aparelho</button>`);
+}
+
+function render() {
+  pararVideo();
+  let html;
+  if (TELA === 'pronto') html = prontoHtml();
+  else if (new Date() >= FIM) html = avisoHtml('Participação encerrada', 'Obrigado a todos que participaram! Aguarde as orientações da Capelania para o próximo mês.');
+  else if (!VIDEO_ID && !MODO_TESTE) html = avisoHtml('Página em preparação', 'Volte em breve.');
+  else html = { boasvindas: boasVindasHtml, dados: dadosHtml, video: videoHtml }[TELA]();
+  el('tela').innerHTML = (MODO_TESTE ? '<div class="faixa-teste">MODO DE TESTE · nada é gravado na nuvem</div>' : '') + html;
+  if (el('video-caixa')) iniciarVideo();
+}
+render();
+</script>
+</body>
+</html>

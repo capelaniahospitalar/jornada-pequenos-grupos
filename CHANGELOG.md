@@ -1,5 +1,16 @@
 # CHANGELOG — Jornada Discipular em Pequenos Grupos
 
+## [2026-12-27] — Embaixadores de dezembro: participação a distância
+
+**Pedido do Capelão:** dezembro passa a ser híbrido. O encontro presencial usa folha de presença em
+papel; quem não pôde ir participa pela página nova `embaixadores-dezembro.html`, com ou sem PG.
+
+- Caminho: boas-vindas → matrícula, nome completo e setor → vídeo → "Assisti ao vídeo inteiro".
+- O botão só acende quando o vídeo termina e pelo menos 90% dele foi exibido.
+- Grava um documento por pessoa em `embaixadoresExternos`, com `modalidade: 'distancia'`. Não soma
+  no PG. Regras do Firebase publicadas antes, liberando `matricula` e `modalidade`.
+- Fecha sozinha em 01/01/2027 às 00:00. `index.html` e `embaixadores.html` não mudaram.
+
 ## [2026-10-30] — Embaixadores de outubro prorrogado até 04/11
 
 **Pedido do Capelão (baixa aderência):** o Embaixadores Digital de outubro fica aberto até 04/11/2026 inclusive e fecha sozinho em 05/11 às 00:00 (antes: 01/11).
