@@ -9,7 +9,10 @@ papel; quem não pôde ir participa pela página nova `embaixadores-dezembro.htm
 - O botão só acende quando o vídeo termina e pelo menos 90% dele foi exibido.
 - Grava um documento por pessoa em `embaixadoresExternos`, com `modalidade: 'distancia'`. Não soma
   no PG. Regras do Firebase publicadas antes, liberando `matricula` e `modalidade`.
-- Fecha sozinha em 01/01/2027 às 00:00. `index.html` e `embaixadores.html` não mudaram.
+- Fecha sozinha em 01/01/2027 às 00:00.
+- O botão "Participei do encontro presencial" saiu do app dos PGs e de `embaixadores.html`, para
+  ninguém contar duas vezes (a folha em papel é o registro do presencial). No lugar, um aviso com o
+  link da página a distância. Registros já feitos continuam guardados e visíveis.
 
 ## [2026-10-30] — Embaixadores de outubro prorrogado até 04/11
 
